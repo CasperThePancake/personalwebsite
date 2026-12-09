@@ -19,7 +19,7 @@ const colors: Record<string, string> = {
 
 export const ProjectCard = ({ title, description, startTime, endTime, backgroundColor, type, link }: Props) => {
     if (!backgroundColor) {
-        backgroundColor = colors[type] ?? 'lightGrey'
+        backgroundColor = type !== undefined ? (colors[type] ?? 'lightGrey') : 'lightGrey'
     }
     
     return (

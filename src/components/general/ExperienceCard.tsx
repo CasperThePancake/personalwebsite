@@ -18,8 +18,8 @@ const colors: Record<string, string> = {
 }
 
 export const ExperienceCard = ({ title, description, startTime, endTime, backgroundColor, type, location }: Props) => {
-    if (!backgroundColor) {
-        backgroundColor = colors[type] ?? 'lightGrey'
+    if (!backgroundColor && type) {
+        backgroundColor = type !== undefined ? (colors[type] ?? 'lightGrey') : 'lightGrey'
     }
     
     return (

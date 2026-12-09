@@ -5,7 +5,7 @@ import { type PageId } from './navigation';
 interface Props {
     children: ReactNode
     activePage: PageId
-    navigateTo: (page: string) => void
+    navigateTo: (page: PageId) => void
 }
 
 export const Frame = ({ children, activePage, navigateTo }: Props) => {

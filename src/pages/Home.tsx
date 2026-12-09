@@ -10,9 +10,8 @@ import { PulsingDot } from "../components/general/PulsingDot";
 export const Home = () => {
     const navigateTo = useNavigateTo()
     
-    const scrollRef = useRef(null)
-    const scrollItemRef = useRef(null)
-    
+    const scrollRef = useRef<HTMLDivElement>(null)
+    const scrollItemRef = useRef<HTMLDivElement>(null)
     const scrollSpeed = 0.5
 
     useEffect(() => {
