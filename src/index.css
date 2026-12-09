@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+.bg-striped-warning {
+    background-image: repeating-linear-gradient(
+            315deg,
+            #ffffff 0 10px,
+            #ffec59 10px 20px
+        );
+}
+
+a {
+    opacity: 0.7
+}
+
+a:hover {
+    text-decoration: underline;
+}
