@@ -3,4 +3,5 @@ export const factSheet = {
     mooimakersKm: 385.5,
     girlfriend: false,
     girlFriendMisses: 5,
+    girlFriendSince: 'Never',
 }

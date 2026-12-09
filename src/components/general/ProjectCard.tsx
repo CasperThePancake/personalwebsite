@@ -23,10 +23,10 @@ export const ProjectCard = ({ title, description, startTime, endTime, background
     }
     
     return (
-        <div
-            className="flex flex-col border-2 rounded-md border-black pl-4 pr-4 pt-2 pb-2 w-100 h-full"
-            style={{ backgroundColor: backgroundColor }}
-        >
+      <div
+          className="flex flex-col border-2 rounded-md border-black px-4 py-2 w-full max-w-[25rem] min-w-0 h-full"
+          style={{ backgroundColor }}
+      >
             <div className="flex flex-row mb-2 border-b-2 border-black">
                 <p className="text-lg font-semibold">{title}</p>
                 {type && <div className="flex flex-row items-center ml-auto"><IconFolder className="mr-1" fill="white" /> {type} </div>}
