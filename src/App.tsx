@@ -32,7 +32,7 @@ export function App() {
 
   return (
     <NavigationContext.Provider value={navigateTo}>
-      <Frame activePage={activePage} navigateTo={navigateTo}>
+      <Frame activePage={activePage}>
         {activePage === 'home' && <Home />}
         {activePage === 'contact' && <Contact />}
       </Frame>

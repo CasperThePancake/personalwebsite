@@ -5,13 +5,12 @@ import { type PageId } from './navigation';
 interface Props {
     children: ReactNode
     activePage: PageId
-    navigateTo: (page: PageId) => void
 }
 
-export const Frame = ({ children, activePage, navigateTo }: Props) => {
+export const Frame = ({ children, activePage }: Props) => {
   return (
     <div className="h-dvh flex flex-col">
-      <Header activePage={activePage} navigateTo={navigateTo} />
+      <Header activePage={activePage} />
       <main className="flex-1 min-h-0 overflow-y-auto">
         {children}
       </main>

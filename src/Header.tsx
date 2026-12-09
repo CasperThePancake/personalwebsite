@@ -1,12 +1,14 @@
 import { type PageId } from "./navigation"
 import { headerColors } from "./assets/colors"
+import { useNavigateTo } from "./navigation"
 
 interface Props {
     activePage: PageId
-    navigateTo: (page: string) => void
 }
 
-export const Header = ({activePage, navigateTo}: Props) => {
+export const Header = ({ activePage }: Props) => {
+    const navigateTo = useNavigateTo()
+    
     return (
         <div
             className="w-full flex flex-row items-center justify-center gap-4 border-b-2"

@@ -9,7 +9,7 @@ dev:
 
 # Run TypeScript typechecker
 typecheck:
-    npx tsc --noEmit
+    npx tsc -b
 
 # Run ESLint; pass --fix to auto-fix (e.g. `just lint --fix`)
 lint *args:
