@@ -24,7 +24,7 @@ export const ExperienceCard = ({ title, description, startTime, endTime, backgro
     
     return (
       <div
-          className="border-2 rounded-md border-black px-4 py-2 w-full max-w-[25rem] min-w-0"
+          className="border-2 rounded-md border-black px-4 py-2 max-w-[25rem] w-4/5"
           style={{ backgroundColor }}
       >
             <div className="flex flex-row mb-2 border-b-2 border-black">

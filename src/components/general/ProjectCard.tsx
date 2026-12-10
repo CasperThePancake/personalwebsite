@@ -24,7 +24,7 @@ export const ProjectCard = ({ title, description, startTime, endTime, background
     
     return (
       <div
-          className="flex flex-col border-2 rounded-md border-black px-4 py-2 w-full max-w-[25rem] min-w-0 h-full"
+          className="flex flex-col border-2 rounded-md border-black px-4 py-2 w-4/5 max-w-[25rem] h-full"
           style={{ backgroundColor }}
       >
             <div className="flex flex-row mb-2 border-b-2 border-black">
