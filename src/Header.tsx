@@ -11,7 +11,7 @@ export const Header = ({ activePage }: Props) => {
     
     return (
         <div
-            className="w-full flex flex-row items-center justify-center gap-4 border-b-2"
+            className="w-full flex flex-row items-center justify-center gap-4 border-b-2 h-6"
             style={{ backgroundColor: headerColors.header, borderColor: headerColors.headerBorder }}
         >
         <a

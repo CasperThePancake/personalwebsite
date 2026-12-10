@@ -4,6 +4,7 @@ import { NavigationContext, type PageId, ROUTES, PATHS, NAMES } from './navigati
 
 import { Home } from './pages/Home';
 import { Contact } from './pages/Contact';
+import { WorldMap } from './pages/WorldMap';
 
 function getInitialPage(): PageId {
   return ROUTES[window.location.pathname] ?? 'home';
@@ -34,7 +35,8 @@ export function App() {
     <NavigationContext.Provider value={navigateTo}>
       <Frame activePage={activePage}>
         {activePage === 'home' && <Home />}
-        {activePage === 'contact' && <Contact />}
+              {activePage === 'contact' && <Contact />}
+              {activePage === 'worldmap' && <WorldMap />}
       </Frame>
     </NavigationContext.Provider>
   );
