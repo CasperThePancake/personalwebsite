@@ -1,21 +1,19 @@
-import type { ReactNode } from 'react';
-import { Header } from './Header';
-import { type PageId } from './navigation';
+import type { ReactNode } from "react";
+import { Header } from "./Header";
+import { type PageId } from "./navigation";
 
 interface Props {
-    children: ReactNode
-    activePage: PageId
+  children: ReactNode;
+  activePage: PageId;
 }
 
 export const Frame = ({ children, activePage }: Props) => {
   return (
     <div className="h-dvh flex flex-col">
       <Header activePage={activePage} />
-      <main className="flex-1 min-h-0 overflow-y-auto">
-        {children}
-      </main>
+      <main className="flex-1 min-h-0 overflow-y-auto">{children}</main>
     </div>
   );
-}
+};
 
 export default Frame;

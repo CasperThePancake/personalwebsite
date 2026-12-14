@@ -13,6 +13,7 @@ typecheck:
 
 # Run ESLint; pass --fix to auto-fix (e.g. `just lint --fix`)
 lint *args:
+    npx prettier --write .
     npx eslint . {{args}}
 
 # Run typecheck and lint together

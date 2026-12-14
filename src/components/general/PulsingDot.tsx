@@ -1,9 +1,9 @@
 interface Props {
-  color?: string
-  size?: number
+  color?: string;
+  size?: number;
 }
 
-export const PulsingDot = ({ color = '#ef4444', size = 12 }: Props) => {
+export const PulsingDot = ({ color = "#ef4444", size = 12 }: Props) => {
   return (
     <span
       className="relative inline-flex"
