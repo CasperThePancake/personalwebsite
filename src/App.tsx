@@ -11,6 +11,9 @@ import {
 import { Home } from "./pages/Home";
 import { Contact } from "./pages/Contact";
 import { WorldMap } from "./pages/WorldMap";
+import { GameOfLife } from "./pages/GameOfLife";
+import { MantineProvider } from "@mantine/core";
+import { Games } from "./pages/Games";
 
 function getInitialPage(): PageId {
   return ROUTES[window.location.pathname] ?? "home";
@@ -18,7 +21,10 @@ function getInitialPage(): PageId {
 
 export function App() {
   const [activePage, setActivePage] = useState<PageId>(getInitialPage);
-  document.title = NAMES[activePage] ?? "Casper Vermeeren";
+
+  useEffect(() => {
+    document.title = NAMES[activePage] ?? "Casper Vermeeren";
+  }, [activePage]);
 
   // Handle browser Back / Forward buttons
   useEffect(() => {
@@ -38,13 +44,17 @@ export function App() {
   }, []);
 
   return (
-    <NavigationContext.Provider value={navigateTo}>
-      <Frame activePage={activePage}>
-        {activePage === "home" && <Home />}
-        {activePage === "contact" && <Contact />}
-        {activePage === "worldmap" && <WorldMap />}
-      </Frame>
-    </NavigationContext.Provider>
+    <MantineProvider>
+      <NavigationContext.Provider value={navigateTo}>
+        <Frame activePage={activePage}>
+          {activePage === "home" && <Home />}
+          {activePage === "contact" && <Contact />}
+          {activePage === "worldmap" && <WorldMap />}
+          {activePage === "games" && <Games />}
+          {activePage === "gameoflife" && <GameOfLife />}
+        </Frame>
+      </NavigationContext.Provider>
+    </MantineProvider>
   );
 }
 

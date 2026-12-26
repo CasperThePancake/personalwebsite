@@ -62,6 +62,22 @@ export const Header = ({ activePage }: Props) => {
       >
         Contact
       </a>
+
+      <span aria-hidden="true" className="select-none opacity-60">
+        ·
+      </span>
+
+      <a
+        href="/games"
+        onClick={(e) => {
+          e.preventDefault();
+          navigateTo("games");
+        }}
+        className={activePage === "games" ? "font-bold" : "hover:font-medium"}
+        style={{ opacity: 1, textDecoration: "none" }}
+      >
+        Games
+      </a>
     </div>
   );
 };

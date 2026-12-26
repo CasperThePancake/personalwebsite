@@ -3,17 +3,19 @@ import { select } from "d3-selection";
 import { zoom } from "d3-zoom";
 import world from "../assets/countries-110m.json";
 
-import { geoNaturalEarth1, geoPath, type GeoPermissibleObjects } from "d3-geo";
+import { geoNaturalEarth1, geoPath } from "d3-geo";
 import { feature } from "topojson-client";
 import { Modal } from "../components/general/Modal";
 import { countrySheet } from "../assets/countrySheet";
 import { IconLuggage, IconCalendar } from "@tabler/icons-react";
+import type { Feature, Geometry } from "geojson";
+import type { Topology, GeometryCollection } from "topojson-specification";
 
-type Country = {
-  id?: string | number;
-  properties?: { name?: string };
-  geometry?: GeoPermissibleObjects;
-};
+type CountryProps = { name: string };
+type Country = Feature<Geometry, CountryProps>;
+type WorldTopology = Topology<{ countries: GeometryCollection<CountryProps> }>;
+
+const topology = world as unknown as WorldTopology;
 
 export const WorldMap = () => {
   // Modal
@@ -47,16 +49,9 @@ export const WorldMap = () => {
   // Map rendering
 
   const { countries, path } = useMemo(() => {
-    const countries = (
-      feature(world as any, (world as any).objects.countries) as unknown as {
-        features: Country[];
-      }
-    ).features;
-    const projection = geoNaturalEarth1().fitSize([W, H], {
-      type: "FeatureCollection",
-      features: countries,
-    } as any);
-    return { countries, path: geoPath(projection) };
+    const collection = feature(topology, topology.objects.countries);
+    const projection = geoNaturalEarth1().fitSize([W, H], collection);
+    return { countries: collection.features, path: geoPath(projection) };
   }, []);
 
   const sortedCountries = [...countries].sort(
@@ -105,7 +100,7 @@ export const WorldMap = () => {
                 <path
                   className="country"
                   key={c.id != null ? `${String(c.id)}-${i}` : `country-${i}`}
-                  d={path(c as any) ?? ""}
+                  d={path(c) ?? ""}
                   onClick={
                     sheet
                       ? () => clickedCountry(c)
